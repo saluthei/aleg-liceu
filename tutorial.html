@@ -87,7 +87,7 @@
       });
       progres.textContent = "Pasul " + (curent + 1) + " din " + pasi.length;
       btnInapoi.disabled = curent === 0;
-      btnInainte.disabled = curent === pasi.length - 1;
+      btnInainte.textContent = curent === pasi.length - 1 ? "Pagina principală" : "Înainte";
       pozitioneaza();
     }
 
@@ -98,12 +98,14 @@
       }
     });
 
-    btnInainte.addEventListener("click", () => {
-      if (curent < pasi.length - 1) {
-        curent++;
-        afiseaza();
-      }
-    });
+      btnInainte.addEventListener("click", () => {
+          if (curent < pasi.length - 1) {
+              curent++;
+              afiseaza();
+          } else {
+              window.location.href = "index.html";
+          }
+      });
 
     window.addEventListener("resize", pozitioneaza);
 
