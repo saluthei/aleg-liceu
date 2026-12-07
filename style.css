@@ -200,3 +200,78 @@ body {
   color: var(--muted);
   cursor: not-allowed;
 }
+/* ==Pagina principală: butoane== */
+
+.butoane-start {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.buton-signup {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    background: transparent;
+    color: var(--primary);
+    text-decoration: none;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+    .buton-signup:hover {
+        background: var(--primary);
+        color: #fff;
+    }
+
+    .buton-signup:focus-visible {
+        outline: 3px solid #9bb4f5;
+        outline-offset: 2px;
+    }
+
+/* ==Sign up== */
+
+.signup {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+
+    .signup h1 {
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+.camp {
+    margin-bottom: 1.25rem;
+}
+
+    .camp label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.35rem;
+    }
+
+    .camp input,
+    .camp select {
+        width: 100%;
+        padding: 0.6rem 0.8rem;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--nav-bg);
+        color: var(--text);
+        font: inherit;
+    }
+
+        .camp input:focus-visible,
+        .camp select:focus-visible {
+            outline: 3px solid #9bb4f5;
+            outline-offset: 2px;
+        }
+
+.signup .btn {
+    width: 100%;
+    padding: 0.7rem 1.1rem;
+}
