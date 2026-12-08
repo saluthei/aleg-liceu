@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
     <meta charset="UTF-8">
@@ -79,6 +79,24 @@
             <button type="submit" class="btn">Creează profilul</button>
         </form>
     </main>
+    <script>
+        const form = document.getElementById("form-signup");
 
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const nume = document.getElementById("nume").value.trim();
+            const judet = document.getElementById("judet").value;
+
+            if (nume === "" || judet === "") {
+                return;
+            }
+
+            const utilizator = { nume: nume, judet: judet };
+            localStorage.setItem("utilizator", JSON.stringify(utilizator));
+
+            window.location.href = "dashboardrec.html";
+        });
+    </script>
 </body>
 </html>
