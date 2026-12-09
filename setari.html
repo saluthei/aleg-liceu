@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Setări – AlegLiceu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar" aria-label="Meniu principal">
+        <ul>
+            <li><a href="index.html">Acasă</a></li>
+            <li><a href="dashboardrec.html">Dashboard & Recomandari</a></li>
+            <li><a href="jocuri.html">Jocuri</a></li>
+            <li><a href="licee.html">Licee</a></li>
+            <li><a href="setari.html" class="activ">Setari</a></li>
+        </ul>
+    </nav>
+
+    <main class="setari">
+        <h1>Setări</h1>
+
+        <section aria-labelledby="titlu-profil">
+            <h2 id="titlu-profil">Modifică profilul</h2>
+            <p class="descriere-sectiune">Poți schimba numele și/sau județul de proveniență.</p>
+
+            <form id="form-setari">
+                <div class="camp">
+                    <label for="nume">Nume</label>
+                    <input type="text" id="nume" name="nume" required>
+                </div>
+
+                <div class="camp">
+                    <label for="judet">Județ</label>
+                    <select id="judet" name="judet" required>
+                        <option value="" disabled selected>Alege județul</option>
+                        <option>Alba</option>
+                        <option>Arad</option>
+                        <option>Argeș</option>
+                        <option>Bacău</option>
+                        <option>Bihor</option>
+                        <option>Bistrița-Năsăud</option>
+                        <option>Botoșani</option>
+                        <option>Brăila</option>
+                        <option>Brașov</option>
+                        <option>București</option>
+                        <option>Buzău</option>
+                        <option>Caraș-Severin</option>
+                        <option>Călărași</option>
+                        <option>Cluj</option>
+                        <option>Constanța</option>
+                        <option>Covasna</option>
+                        <option>Dâmbovița</option>
+                        <option>Dolj</option>
+                        <option>Galați</option>
+                        <option>Giurgiu</option>
+                        <option>Gorj</option>
+                        <option>Harghita</option>
+                        <option>Hunedoara</option>
+                        <option>Ialomița</option>
+                        <option>Iași</option>
+                        <option>Ilfov</option>
+                        <option>Maramureș</option>
+                        <option>Mehedinți</option>
+                        <option>Mureș</option>
+                        <option>Neamț</option>
+                        <option>Olt</option>
+                        <option>Prahova</option>
+                        <option>Satu Mare</option>
+                        <option>Sălaj</option>
+                        <option>Sibiu</option>
+                        <option>Suceava</option>
+                        <option>Teleorman</option>
+                        <option>Timiș</option>
+                        <option>Tulcea</option>
+                        <option>Vaslui</option>
+                        <option>Vâlcea</option>
+                        <option>Vrancea</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Salvează modificările</button>
+                <p class="mesaj-succes" id="mesaj-succes" role="status" hidden>
+                    Modificările au fost salvate.
+                </p>
+            </form>
+        </section>
+
+        <section aria-labelledby="titlu-reset">
+            <h2 id="titlu-reset">Resetare date</h2>
+            <p class="descriere-sectiune">
+                Șterge profilul și toate datele salvate (inclusiv scorurile). Acțiunea nu poate fi anulată.
+            </p>
+            <button type="button" class="btn btn-pericol" id="btn-reset">Resetare date</button>
+        </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script>
+        const formSetari = document.getElementById("form-setari");
+        const inputNume = document.getElementById("nume");
+        const selectJudet = document.getElementById("judet");
+        const mesajSucces = document.getElementById("mesaj-succes");
+        const btnReset = document.getElementById("btn-reset");
+
+        // "utilizator" este definit în auth.js (încărcat mai sus)
+        if (utilizator) {
+            inputNume.value = utilizator.nume;
+            selectJudet.value = utilizator.judet;
+        }
+
+        formSetari.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const nume = inputNume.value.trim();
+            const judet = selectJudet.value;
+
+        if (nume === "" || judet === "") {
+            return;
+        }
+
+            const curent = JSON.parse(localStorage.getItem("utilizator")) || {};
+            const actualizat = { ...curent, nume: nume, judet: judet };
+        localStorage.setItem("utilizator", JSON.stringify(actualizat));
+
+        mesajSucces.hidden = false;
+        });
+
+        inputNume.addEventListener("input", () => { mesajSucces.hidden = true; });
+        selectJudet.addEventListener("change", () => { mesajSucces.hidden = true; });
+
+        btnReset.addEventListener("click", () => {
+            const sigur = confirm("Ești sigur(ă)? Toate datele tale vor fi șterse definitiv.");
+        if (sigur) {
+            localStorage.clear();
+            window.location.href = "index.html";
+        }
+        });
+    </script>
+</body>
+</html>
