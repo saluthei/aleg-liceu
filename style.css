@@ -276,12 +276,21 @@ body {
     padding: 0.7rem 1.1rem;
 }
 .mesaj-redirect {
-    background: #fff4e5;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    width: min(420px, calc(100vw - 24px));
+    background: var(--nav-bg);
     color: var(--text);
-    border-bottom: 1px solid var(--border);
-    padding: 0.9rem 1.5rem;
+    border: 1px solid var(--border);
+    border-left: 6px solid var(--primary);
+    border-radius: 10px;
+    padding: 1.5rem;
     text-align: center;
     font-weight: 600;
+    box-shadow: 0 0 0 100vmax rgba(28, 39, 64, 0.55), 0 6px 16px rgba(28, 39, 64, 0.18);
 }
 /* ==Setări== */
 
