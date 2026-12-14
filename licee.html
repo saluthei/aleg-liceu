@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Licee – AlegLiceu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar" aria-label="Meniu principal">
+        <ul>
+            <li><a href="index.html">Acasă</a></li>
+            <li><a href="dashboardrec.html">Dashboard & Recomandari</a></li>
+            <li><a href="jocuri.html">Jocuri</a></li>
+            <li><a href="licee.html" class="activ">Licee</a></li>
+            <li><a href="setari.html">Setari</a></li>
+        </ul>
+    </nav>
+
+    <main class="licee">
+        <!-- Conținutul paginii va fi adăugat aici -->
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="licee.js"></script>
+    <script>
+        const container = document.querySelector(".licee");
+
+        if (utilizator) {
+            const top10 = licee
+                .filter((l) => l.judet === utilizator.judet)
+                .sort((a, b) => b.medieAdmitere - a.medieAdmitere)
+                .slice(0, 10);
+
+            if (top10.length === 0) {
+                const p = document.createElement("p");
+                p.textContent = "Nu avem încă date pentru județul " + utilizator.judet + ".";
+                container.appendChild(p);
+            }
+
+            top10.forEach((l) => {
+                const card = document.createElement("article");
+                card.className = "card-liceu";
+
+                const titlu = document.createElement("h2");
+                titlu.textContent = l.nume;
+
+                const info = document.createElement("p");
+                info.className = "info-liceu";
+                info.textContent = l.localitate + " · Ultima medie: " + l.medieAdmitere;
+
+                const prof = document.createElement("p");
+                prof.textContent = "Profiluri: " + l.profiluri.join(", ");
+
+                const desc = document.createElement("p");
+                desc.textContent = l.descriere;
+
+                card.append(titlu, info, prof, desc);
+                container.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
